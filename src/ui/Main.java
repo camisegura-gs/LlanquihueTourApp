@@ -1,6 +1,7 @@
 package ui;
 
 import data.GestorDatos;
+import data.GestorServicios; 
 import model.Tour;
 import java.util.ArrayList;
 
@@ -57,5 +58,13 @@ public class Main {
                 System.out.println(t);
             }
         }
+
+        // 4. Prueba de jerarquía de clases con herencia simple (Semana 6) <--- NUEVO
+        System.out.println("\n======================================================================================================");
+        System.out.println("                 4. SERVICIOS TURÍSTICOS (JERARQUÍA CON HERENCIA)");
+        System.out.println("======================================================================================================");
+
+        GestorServicios gestorServicios = new GestorServicios(); // <--- NUEVO
+        gestorServicios.mostrarServiciosDePrueba();               // <--- NUEVO
     }
 }
