@@ -1,4 +1,4 @@
-# LlanquihueTourApp - Semana 6
+# LlanquihueTourApp
 
 Sistema de gestión desarrollado en Java para digitalizar la operación de la agencia de turismo **Llanquihue Tour**.
 
