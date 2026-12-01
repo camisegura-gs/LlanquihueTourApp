@@ -2,7 +2,7 @@
 
 Sistema de gestión desarrollado en Java para digitalizar la operación de la agencia de turismo **Llanquihue Tour**.
 
-## Objetivo de la Semana 6
+## Objetivo de la Semana 
 Implementar una jerarquía de clases utilizando **herencia simple** en Java para modelar de manera flexible y extensible los distintos servicios turísticos ofrecidos por la agencia. Se aplican conceptos de reutilización de atributos comunes, uso de `super(...)` en constructores y sobrescritura del método `toString()`.
 
 ## Estructura del Proyecto y Clases Creadas
