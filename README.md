@@ -1,27 +1,32 @@
 # LlanquihueTourApp
 
-Sistema de gestión desarrollado en Java para digitalizar la operación de la agencia de turismo **Llanquihue Tour**.
+Sistema de gestión de servicios turísticos desarrollado en Java para la agencia **Llanquihue Tour**, como parte de la asignatura **Desarrollo Orientado a Objetos I** (Duoc UC Online).
 
-## Objetivo de la Semana 
-Implementar una jerarquía de clases utilizando **herencia simple** en Java para modelar de manera flexible y extensible los distintos servicios turísticos ofrecidos por la agencia. Se aplican conceptos de reutilización de atributos comunes, uso de `super(...)` en constructores y sobrescritura del método `toString()`.
+## Avances Semana 7: Polimorfismo y Colecciones Genéricas
 
-## Estructura del Proyecto y Clases Creadas
+En esta etapa se evolucionó la jerarquía de clases existente para aplicar **polimorfismo** y gestión dinámica mediante **colecciones genéricas**:
 
-El proyecto está organizado por responsabilidad en los siguientes paquetes:
+* **Sobrescritura de métodos (`@Override`):** Se incorporó el método `mostrarInformacion()` en la superclase `ServicioTuristico` y se sobrescribió en cada una de las subclases (`RutaGastronomica`, `PaseoLacustre` y `ExcursionCultural`) para desplegar sus atributos específicos.
+* **Colección polimórfica:** En `GestorServicios` se declaró una lista genérica `List<ServicioTuristico>` donde se almacenan instancias combinadas de las distintas subclases (6 servicios turísticos en total).
+* **Recorrido polimórfico:** Mediante un bucle `for-each` sobre referencias de tipo `ServicioTuristico`, el sistema invoca `mostrarInformacion()` delegando en tiempo de ejecución el comportamiento correspondiente a cada subclase sin necesidad de utilizar `instanceof`.
 
-* **`model/`**: Contiene la jerarquía de clases de los servicios turísticos:
-  * `ServicioTuristico`: Superclase base con los atributos comunes `nombre` y `duracionHoras`.
-  * `RutaGastronomica`: Subclase que hereda de `ServicioTuristico` e incorpora el atributo `numeroDeParadas`.
-  * `PaseoLacustre`: Subclase que hereda de `ServicioTuristico` e incorpora el atributo `tipoEmbarcacion`.
-  * `ExcursionCultural`: Subclase que hereda de `ServicioTuristico` e incorpora el atributo `lugarHistorico`.
-* **`data/`**:
-  * `GestorServicios`: Clase encargada de instanciar objetos de prueba de cada subclase (`RutaGastronomica`, `PaseoLacustre` y `ExcursionCultural`) y desplegar su información.
-* **`ui/`**:
-  * `Main`: Clase principal que ejecuta la aplicación por consola e invoca a `GestorServicios` para visualizar los resultados.
+## Estructura del Proyecto
 
-## Instrucciones para Ejecutar `Main`
+El código fuente se encuentra organizado en paquetes según responsabilidades:
 
-1. Clonar o descargar este repositorio en tu equipo local.
-2. Abrir el proyecto en un IDE compatible con Java (como IntelliJ IDEA o Apache NetBeans) con JDK configurado.
-3. Navegar hasta el paquete `ui` y abrir el archivo `Main.java`.
-4. Ejecutar el método `main` (clic derecho sobre `Main.java` -> **Run 'Main.main()'**) para visualizar en consola el listado de servicios turísticos creados.
+```text
+LlanquihueTourApp/
+├── resources/
+│   └── tours.txt                 # Archivo de datos para carga de catálogo base
+└── src/
+    ├── model/                    # Clases del dominio y jerarquía de servicios
+    │   ├── Tour.java
+    │   ├── ServicioTuristico.java
+    │   ├── RutaGastronomica.java
+    │   ├── PaseoLacustre.java
+    │   └── ExcursionCultural.java
+    ├── data/                     # Gestión de datos y colecciones polimórficas
+    │   ├── GestorDatos.java
+    │   └── GestorServicios.java
+    └── ui/                       # Punto de entrada y salida por consola
+        └── Main.java
