@@ -1,9 +1,11 @@
 package ui;
 
 import data.GestorDatos;
-import data.GestorServicios; 
+import data.GestorServicios;
+import model.ServicioTuristico;
 import model.Tour;
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Clase principal que ejecuta la aplicación LlanquihueTourApp desde consola.
@@ -59,12 +61,21 @@ public class Main {
             }
         }
 
-        // 4. Prueba de jerarquía de clases con herencia simple (Semana 6) <--- NUEVO
+        // 4. Prueba de polimorfismo y colecciones genéricas (Semana 7)
         System.out.println("\n======================================================================================================");
-        System.out.println("                 4. SERVICIOS TURÍSTICOS (JERARQUÍA CON HERENCIA)");
+        System.out.println("                 4. SERVICIOS TURÍSTICOS (POLIMORFISMO Y COLECCIONES)");
         System.out.println("======================================================================================================");
 
-        GestorServicios gestorServicios = new GestorServicios(); // <--- NUEVO
-        gestorServicios.mostrarServiciosDePrueba();               // <--- NUEVO
+        GestorServicios gestorServicios = new GestorServicios();
+
+        // Opción A: Llamando al método polimórfico directamente desde GestorServicios
+        gestorServicios.mostrarServiciosPolimorficos();
+
+        // Opción B: Obteniendo la lista desde Main y recorriéndola con referencia ServicioTuristico
+        System.out.println("\n--- Verificación desde Main usando getServicios() ---");
+        List<ServicioTuristico> listaServicios = gestorServicios.getServicios();
+        for (ServicioTuristico servicio : listaServicios) {
+            servicio.mostrarInformacion();
+        }
     }
 }

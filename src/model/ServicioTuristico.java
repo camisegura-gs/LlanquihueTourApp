@@ -1,7 +1,7 @@
 package model;
 
 public class ServicioTuristico {
-    // Atributos comunes (usamos protected o private; con private y getters/setters queda muy limpio)
+    // Atributos comunes
     private String nombre;
     private int duracionHoras;
 
@@ -26,6 +26,11 @@ public class ServicioTuristico {
 
     public void setDuracionHoras(int duracionHoras) {
         this.duracionHoras = duracionHoras;
+    }
+
+    // Método base que será sobrescrito en las subclases (Semana 7)
+    public void mostrarInformacion() {
+        System.out.println("Servicio: " + nombre + " | Duración: " + duracionHoras + " horas");
     }
 
     // Método toString() base

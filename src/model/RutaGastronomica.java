@@ -19,6 +19,14 @@ public class RutaGastronomica extends ServicioTuristico {
         this.numeroDeParadas = numeroDeParadas;
     }
 
+    // Sobrescritura de mostrarInformacion() (Semana 7)
+    @Override
+    public void mostrarInformacion() {
+        System.out.println("[Ruta Gastronómica] Servicio: " + getNombre()
+                + " | Duración: " + getDuracionHoras() + " horas"
+                + " | Paradas: " + numeroDeParadas);
+    }
+
     // Sobrescritura de toString()
     @Override
     public String toString() {
