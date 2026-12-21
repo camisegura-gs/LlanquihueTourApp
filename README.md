@@ -1,27 +1,43 @@
 # LlanquihueTourApp
 
-Sistema de gestión desarrollado en Java para digitalizar la operación de la agencia de turismo **Llanquihue Tour**.
+Prototipo de software modular desarrollado en Java para la **Evaluación Final Transversal (EFT)** de *Desarrollo Orientado a Objetos I* (Duoc UC Online), orientado a digitalizar operaciones clave de la agencia de turismo **Llanquihue Tour** (Región de Los Lagos).
 
-## Objetivo de la Semana 
-Implementar una jerarquía de clases utilizando **herencia simple** en Java para modelar de manera flexible y extensible los distintos servicios turísticos ofrecidos por la agencia. Se aplican conceptos de reutilización de atributos comunes, uso de `super(...)` en constructores y sobrescritura del método `toString()`.
+## Descripción General
 
-## Estructura del Proyecto y Clases Creadas
+El sistema modela entidades del dominio turístico aplicando principios de Programación Orientada a Objetos (encapsulamiento, composición, herencia, polimorfismo, interfaces y manejo de excepciones), carga datos desde archivos planos `.txt` en `resources/`, gestiona colecciones (`ArrayList`, `List` y `HashMap`) y combina salida por consola con una interfaz gráfica básica (`JOptionPane`)[cite: 1, 3, 7].
 
-El proyecto está organizado por responsabilidad en los siguientes paquetes:
+## Estructura del Proyecto y Clases Principales
 
-* **`model/`**: Contiene la jerarquía de clases de los servicios turísticos:
-  * `ServicioTuristico`: Superclase base con los atributos comunes `nombre` y `duracionHoras`.
-  * `RutaGastronomica`: Subclase que hereda de `ServicioTuristico` e incorpora el atributo `numeroDeParadas`.
-  * `PaseoLacustre`: Subclase que hereda de `ServicioTuristico` e incorpora el atributo `tipoEmbarcacion`.
-  * `ExcursionCultural`: Subclase que hereda de `ServicioTuristico` e incorpora el atributo `lugarHistorico`.
-* **`data/`**:
-  * `GestorServicios`: Clase encargada de instanciar objetos de prueba de cada subclase (`RutaGastronomica`, `PaseoLacustre` y `ExcursionCultural`) y desplegar su información.
-* **`ui/`**:
-  * `Main`: Clase principal que ejecuta la aplicación por consola e invoca a `GestorServicios` para visualizar los resultados.
-
-## Instrucciones para Ejecutar `Main`
-
-1. Clonar o descargar este repositorio en tu equipo local.
-2. Abrir el proyecto en un IDE compatible con Java (como IntelliJ IDEA o Apache NetBeans) con JDK configurado.
-3. Navegar hasta el paquete `ui` y abrir el archivo `Main.java`.
-4. Ejecutar el método `main` (clic derecho sobre `Main.java` -> **Run 'Main.main()'**) para visualizar en consola el listado de servicios turísticos creados.
+```text
+LlanquihueTourApp/
+├── resources/
+│   ├── tours.txt
+│   └── personas.txt
+└── src/
+    ├── model/
+    │   ├── Registrable.java          # Interfaz con contrato común (registrar, mostrarDatos, mostrarResumen)
+    │   ├── Persona.java              # Clase base con composición (Rut, Direccion)
+    │   ├── Cliente.java              # Subclase de Persona
+    │   ├── Empleado.java             # Subclase de Persona
+    │   ├── Proveedor.java            # Subclase de Persona
+    │   ├── Rut.java                  # Validación de formato y encapsulamiento del RUT
+    │   ├── Direccion.java            # Objeto de composición (calle, comuna, región)
+    │   ├── RecursoAgencia.java       # Base para recursos operativos
+    │   ├── GuiaTuristico.java        # Recurso/entidad operativa
+    │   ├── Vehiculo.java             # Recurso/entidad operativa
+    │   ├── ColaboradorExterno.java   # Recurso/entidad operativa
+    │   ├── Tour.java                 # Representación de tours cargados desde tours.txt
+    │   ├── ServicioTuristico.java    # Superclase de servicios turísticos
+    │   ├── RutaGastronomica.java     # Subclase de ServicioTuristico
+    │   ├── PaseoLacustre.java        # Subclase de ServicioTuristico
+    │   └── ExcursionCultural.java    # Subclase de ServicioTuristico
+    ├── data/
+    │   ├── GestorDatos.java          # Carga y búsqueda del catálogo de tours
+    │   ├── GestorServicios.java      # Colección polimórfica de servicios turísticos
+    │   ├── GestorEntidades.java      # Gestión de entidades registrables e instanceof
+    │   └── GestorAgencia.java        # Colecciones y búsqueda por RUT (HashMap)
+    ├── utils/
+    │   ├── RutInvalidoException.java # Excepción personalizada para RUT
+    │   └── ArchivoUtil.java          # Lectura y validación de archivos .txt
+    └── ui/
+        └── Main.java                 # Ejecución en consola + interfaz gráfica JOptionPane
