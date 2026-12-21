@@ -1,0 +1,3 @@
+CLIENTE;Camila Segura;18456789-K;Av. Prat 120;Llanquihue;Los Lagos;camila@ejemplo.cl
+EMPLEADO;Diego Morales;16234567-8;Cochran 450;Puerto Montt;Los Lagos;Guia Turistico
+PROVEEDOR;Cerveceria Austral;76123456-2;Ruta 226 Km 4;Puerto Varas;Los Lagos;Gastronomia

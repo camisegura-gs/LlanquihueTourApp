@@ -16,7 +16,14 @@ public class ColaboradorExterno extends RecursoAgencia {
 
     @Override
     public String mostrarResumen() {
-        return "[COLABORADOR] ID: " + id + " | Contacto: " + nombre +
-                " | Empresa: " + empresa + " | Servicio: " + especialidad;
+        return "[COLABORADOR] ID: " + getId()
+                + " | Contacto: " + getNombre()
+                + " | Empresa: " + empresa
+                + " | Servicio: " + especialidad;
+    }
+
+    @Override
+    public String mostrarDatos() {
+        return mostrarResumen();
     }
 }

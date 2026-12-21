@@ -3,97 +3,88 @@ package ui;
 import data.GestorDatos;
 import data.GestorEntidades;
 import data.GestorServicios;
+import model.Cliente;
 import model.ColaboradorExterno;
+import model.Direccion;
+import model.Empleado;
 import model.GuiaTuristico;
+import model.Proveedor;
+import model.Registrable;
+import model.Rut;
 import model.ServicioTuristico;
 import model.Tour;
 import model.Vehiculo;
+import utils.ArchivoUtil;
+import utils.RutInvalidoException;
 
 import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import java.awt.Dimension;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-/**
- * Clase principal que ejecuta la aplicación LlanquihueTourApp desde consola e interfaz gráfica.
- */
 public class Main {
+
+    private static final String RUTA_TOURS = "resources/tours.txt";
+    private static final String RUTA_PERSONAS = "resources/personas.txt";
+
     public static void main(String[] args) {
         GestorDatos gestor = new GestorDatos();
-        String ruta = "resources/tours.txt";
+        ArrayList<Tour> catalogo = gestor.cargarTours(RUTA_TOURS);
 
-        // 1. Cargar datos desde el archivo hacia el ArrayList
-        ArrayList<Tour> catalogo = gestor.cargarTours(ruta);
-
-        System.out.println("======================================================================================================");
-        System.out.println("                       1. RECORRIDO TOTAL - CATÁLOGO LLANQUIHUE TOUR");
-        System.out.println("======================================================================================================");
-
+        System.out.println("=== 1. CATÁLOGO LLANQUIHUE TOUR ===");
         if (catalogo.isEmpty()) {
-            System.out.println("No se pudieron cargar los tours. Revisa la ruta o el contenido de " + ruta);
+            System.out.println("Sin tours cargados desde " + RUTA_TOURS);
         } else {
             for (Tour t : catalogo) {
                 System.out.println(t);
             }
         }
 
-        // 2. Filtrado por condición: tours gastronómicos
-        System.out.println("\n======================================================================================================");
-        System.out.println("                    2. FILTRADO POR CONDICIÓN: TOURS GASTRONÓMICOS");
-        System.out.println("======================================================================================================");
-
-        int encontradosGastronomicos = 0;
+        System.out.println("\n=== 2. FILTRO GASTRONÓMICO ===");
         for (Tour t : catalogo) {
-            String tipoNormalizado = t.getTipo().toLowerCase().replace("ó", "o");
-            if (tipoNormalizado.contains("gastronomico")) {
-                System.out.println(t);
-                encontradosGastronomicos++;
-            }
-        }
-        if (encontradosGastronomicos == 0) {
-            System.out.println("No se encontraron tours gastronómicos en el catálogo.");
-        }
-
-        // 3. Búsqueda / filtrado adicional por ubicación (usando método de GestorDatos)
-        System.out.println("\n======================================================================================================");
-        System.out.println("                 3. BÚSQUEDA POR UBICACIÓN: PUERTO VARAS");
-        System.out.println("======================================================================================================");
-
-        ArrayList<Tour> toursPuertoVaras = gestor.buscarPorUbicacion(catalogo, "Puerto Varas");
-        if (toursPuertoVaras.isEmpty()) {
-            System.out.println("No se encontraron tours en Puerto Varas.");
-        } else {
-            for (Tour t : toursPuertoVaras) {
+            String tipo = t.getTipo().toLowerCase().replace("ó", "o");
+            if (tipo.contains("gastronomico")) {
                 System.out.println(t);
             }
         }
 
-        // 4. Prueba de polimorfismo y colecciones genéricas (Semana 7)
-        System.out.println("\n======================================================================================================");
-        System.out.println("                 4. SERVICIOS TURÍSTICOS (POLIMORFISMO Y COLECCIONES)");
-        System.out.println("======================================================================================================");
+        System.out.println("\n=== 3. BÚSQUEDA PUERTO VARAS ===");
+        for (Tour t : gestor.buscarPorUbicacion(catalogo, "Puerto Varas")) {
+            System.out.println(t);
+        }
 
+        System.out.println("\n=== 4. SERVICIOS TURÍSTICOS ===");
         GestorServicios gestorServicios = new GestorServicios();
         gestorServicios.mostrarServiciosPolimorficos();
-
-        System.out.println("\n--- Verificación desde Main usando getServicios() ---");
-        List<ServicioTuristico> listaServicios = gestorServicios.getServicios();
-        for (ServicioTuristico servicio : listaServicios) {
-            servicio.mostrarInformacion();
+        List<ServicioTuristico> servicios = gestorServicios.getServicios();
+        for (ServicioTuristico s : servicios) {
+            s.mostrarInformacion();
         }
 
-        // 5. Gestión de Entidades con Interfaces, instanceof y GUI (Semana 8)
-        System.out.println("\n======================================================================================================");
-        System.out.println("                 5. GESTIÓN DE ENTIDADES - INTERFAZ GRÁFICA (SEMANA 8)");
-        System.out.println("======================================================================================================");
+        // Carga EFT (personas.txt) + índice HashMap por RUT
+        List<Registrable> personas = ArchivoUtil.cargarPersonas(RUTA_PERSONAS);
+        Map<String, Registrable> indicePorRut = new HashMap<>();
+        for (Registrable r : personas) {
+            if (r instanceof Cliente c && c.getRut() != null) {
+                indicePorRut.put(c.getRut().getNumero(), r);
+            } else if (r instanceof Empleado e && e.getRut() != null) {
+                indicePorRut.put(e.getRut().getNumero(), r);
+            } else if (r instanceof Proveedor p && p.getRut() != null) {
+                indicePorRut.put(p.getRut().getNumero(), r);
+            }
+        }
 
         GestorEntidades gestorEntidades = new GestorEntidades();
         String[] opciones = {
                 "Registrar Guía",
                 "Registrar Vehículo",
                 "Registrar Colaborador",
+                "Registrar Persona (RUT)",
+                "Buscar por RUT",
                 "Ver Resumen",
                 "Salir"
         };
@@ -103,7 +94,7 @@ public class Main {
             opcion = JOptionPane.showOptionDialog(
                     null,
                     "Llanquihue Tour - Gestión Operativa\nSelecciona una acción:",
-                    "Sistema Llanquihue Tour (Semana 8)",
+                    "Sistema Llanquihue Tour - EFT",
                     JOptionPane.DEFAULT_OPTION,
                     JOptionPane.QUESTION_MESSAGE,
                     null,
@@ -123,8 +114,9 @@ public class Main {
                         String expTexto = JOptionPane.showInputDialog(null, "Años de experiencia:");
                         if (expTexto == null) break;
 
-                        int experiencia = Integer.parseInt(expTexto.trim());
-                        gestorEntidades.agregarEntidad(new GuiaTuristico(id.trim(), nombre.trim(), idioma.trim(), experiencia));
+                        gestorEntidades.agregarEntidad(
+                                new GuiaTuristico(id.trim(), nombre.trim(), idioma.trim(), Integer.parseInt(expTexto.trim()))
+                        );
                         JOptionPane.showMessageDialog(null, "Guía registrado correctamente.");
                     }
                     case 1 -> {
@@ -137,8 +129,9 @@ public class Main {
                         String capTexto = JOptionPane.showInputDialog(null, "Capacidad de pasajeros:");
                         if (capTexto == null) break;
 
-                        int capacidad = Integer.parseInt(capTexto.trim());
-                        gestorEntidades.agregarEntidad(new Vehiculo(id.trim(), modelo.trim(), patente.trim(), capacidad));
+                        gestorEntidades.agregarEntidad(
+                                new Vehiculo(id.trim(), modelo.trim(), patente.trim(), Integer.parseInt(capTexto.trim()))
+                        );
                         JOptionPane.showMessageDialog(null, "Vehículo registrado correctamente.");
                     }
                     case 2 -> {
@@ -151,30 +144,83 @@ public class Main {
                         String especialidad = JOptionPane.showInputDialog(null, "Especialidad / Servicio:");
                         if (especialidad == null) break;
 
-                        gestorEntidades.agregarEntidad(new ColaboradorExterno(id.trim(), nombre.trim(), empresa.trim(), especialidad.trim()));
+                        gestorEntidades.agregarEntidad(
+                                new ColaboradorExterno(id.trim(), nombre.trim(), empresa.trim(), especialidad.trim())
+                        );
                         JOptionPane.showMessageDialog(null, "Colaborador registrado correctamente.");
                     }
                     case 3 -> {
-                        String resumen = gestorEntidades.generarReporteConValidacion();
-                        System.out.println(resumen);
+                        String[] roles = {"Cliente", "Empleado", "Proveedor"};
+                        String rol = (String) JOptionPane.showInputDialog(
+                                null, "Tipo de persona:", "Registro EFT",
+                                JOptionPane.QUESTION_MESSAGE, null, roles, roles[0]
+                        );
+                        if (rol == null) break;
 
-                        JTextArea areaTexto = new JTextArea(resumen);
-                        areaTexto.setEditable(false);
-                        JScrollPane scroll = new JScrollPane(areaTexto);
-                        scroll.setPreferredSize(new Dimension(520, 320));
+                        String nombre = JOptionPane.showInputDialog(null, "Nombre completo:");
+                        if (nombre == null) break;
+                        String rutTexto = JOptionPane.showInputDialog(null, "RUT (ej. 18.456.789-K):");
+                        if (rutTexto == null) break;
+                        String calle = JOptionPane.showInputDialog(null, "Calle:");
+                        if (calle == null) break;
+                        String comuna = JOptionPane.showInputDialog(null, "Comuna:");
+                        if (comuna == null) break;
+                        String region = JOptionPane.showInputDialog(null, "Región:");
+                        if (region == null) break;
+                        String extra = JOptionPane.showInputDialog(
+                                null,
+                                rol.equals("Cliente") ? "Correo:" : rol.equals("Empleado") ? "Cargo:" : "Rubro:"
+                        );
+                        if (extra == null) break;
 
-                        JOptionPane.showMessageDialog(null, scroll, "Resumen de Entidades", JOptionPane.INFORMATION_MESSAGE);
+                        Rut rut = new Rut(rutTexto.replace(".", "").trim());
+                        Direccion dir = new Direccion(calle.trim(), comuna.trim(), region.trim());
+
+                        Registrable persona = switch (rol) {
+                            case "Empleado" -> new Empleado(nombre.trim(), rut, dir, extra.trim());
+                            case "Proveedor" -> new Proveedor(nombre.trim(), rut, dir, extra.trim());
+                            default -> new Cliente(nombre.trim(), rut, dir, extra.trim());
+                        };
+
+                        persona.registrar();
+                        personas.add(persona);
+                        indicePorRut.put(rut.getNumero(), persona);
+                        JOptionPane.showMessageDialog(null, rol + " registrado correctamente.");
                     }
-                    default -> opcion = 4;
+                    case 4 -> {
+                        String rutConsulta = JOptionPane.showInputDialog(null, "RUT a buscar:");
+                        if (rutConsulta == null) break;
+
+                        Registrable encontrada = indicePorRut.get(rutConsulta.replace(".", "").trim().toUpperCase());
+                        JOptionPane.showMessageDialog(
+                                null,
+                                encontrada != null ? encontrada.mostrarDatos() : "No se encontró ese RUT.",
+                                "Búsqueda por RUT",
+                                JOptionPane.INFORMATION_MESSAGE
+                        );
+                    }
+                    case 5 -> {
+                        StringBuilder sb = new StringBuilder();
+                        sb.append("=== ENTIDADES OPERATIVAS ===\n");
+                        sb.append(gestorEntidades.generarReporteConValidacion()).append("\n\n");
+                        sb.append("=== PERSONAS (EFT) ===\n");
+                        for (Registrable r : personas) {
+                            sb.append(r.mostrarDatos()).append("\n");
+                        }
+
+                        JTextArea area = new JTextArea(sb.toString());
+                        area.setEditable(false);
+                        JScrollPane scroll = new JScrollPane(area);
+                        scroll.setPreferredSize(new Dimension(560, 360));
+                        JOptionPane.showMessageDialog(null, scroll, "Resumen EFT", JOptionPane.INFORMATION_MESSAGE);
+                    }
+                    default -> opcion = 6;
                 }
             } catch (NumberFormatException e) {
-                JOptionPane.showMessageDialog(
-                        null,
-                        "Debes ingresar un número entero válido en experiencia o capacidad.",
-                        "Dato inválido",
-                        JOptionPane.WARNING_MESSAGE
-                );
+                JOptionPane.showMessageDialog(null, "Ingresa un número entero válido.", "Dato inválido", JOptionPane.WARNING_MESSAGE);
+            } catch (RutInvalidoException e) {
+                JOptionPane.showMessageDialog(null, e.getMessage(), "RUT inválido", JOptionPane.ERROR_MESSAGE);
             }
-        } while (opcion != 4);
+        } while (opcion != 6);
     }
 }
