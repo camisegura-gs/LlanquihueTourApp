@@ -23,6 +23,7 @@ LlanquihueTourApp/
     │   ├── Rut.java                  # Validación de formato y encapsulamiento del RUT
     │   ├── Direccion.java            # Objeto de composición (calle, comuna, región)
     │   ├── RecursoAgencia.java       # Base para recursos operativos
+    │   ├── Guia.java                 # Entidad/modelo de guía turístico
     │   ├── GuiaTuristico.java        # Recurso/entidad operativa
     │   ├── Vehiculo.java             # Recurso/entidad operativa
     │   ├── ColaboradorExterno.java   # Recurso/entidad operativa
